@@ -18,7 +18,7 @@ This walks you through creating a REST API using a sample contract, deploying it
 2. Select **REST API**, then choose **Start with a contract**.
 3. Import the contract from a URL or from a file, as described in the next two sections.
 
-### Import the contract from a URL
+### Import the Contract from a URL
 
 1. Select **URL**.
 2. Enter the contract URL in the **URL for API Contract** field. To use the sample Reading List API contract, click **Try with Sample URL**.
@@ -30,13 +30,13 @@ This walks you through creating a REST API using a sample contract, deploying it
 3. Wait for the contract to finish loading. The **API resources** list shows the imported operations. To see the contract itself, turn on **Source**.
 4. Click **Continue**, and go to [Configure and create the API](#configure-and-create-the-api).
 
-### Upload a contract file
+### Upload a Contract File
 
 1. Select **Upload**.
 2. Drag the contract file into the upload area, or click the area to browse for the file. The supported file types are `.json`, `.yaml`, and `.yml`.
 3. Click **Continue**, and go to [Configure and create the API](#configure-and-create-the-api).
 
-### Configure and create the API
+### Configure and Create the API
 
 1. On the **Configure and create** page, review the values that the console fills in from the contract. For the sample contract in the **Default Project**, the values are as follows:
 

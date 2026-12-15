@@ -63,29 +63,17 @@ To discard changes that you haven't saved, click **Discard** in the save bar.
 
 ## Apply the Changes to a Gateway
 
-Saving policies changes the API in the API Control Plane only. To apply attached, edited, or removed policies to a gateway, follow these steps:
-
-1. Deploy the API again with a new build. In the left navigation menu, click **Deploy**, click the arrow next to **Deploy** in **Build Area**, and select **Build and Deploy**. For more information, see [Deploy an API](../../deploy-api-proxy/overview.md).
-2. Wait until the gateway's status is **Active**.
-3. Call the API, and check that the change took effect. For example, after you remove a policy, its behavior stops:
-
-    | Removed policy | Result |
-    | --- | --- |
-    | **API Key Auth** | Requests without an API key succeed, instead of getting a `401 Unauthorized` response. |
-    | **Basic Rate Limit** | Requests over the limit succeed, instead of getting a `429 Too Many Requests` response. |
-    | **Set Headers** | Responses no longer carry the header that the policy added. |
-
-If you deploy an existing build instead of a new one, the gateway keeps running the policies that the build had.
+Saving policies changes the API in the API Control Plane only. To apply attached, edited, or removed policies to a gateway, deploy the API again with **Build and Deploy**. Then call the API to check that the change took effect. See [Deploy an API](../../deploy-api-proxy/overview.md).
 
 ## Example Policy Settings
 
 The following examples show settings for four common policies. Parameters that you don't list keep their default values.
 
-| Policy | Parameter | Example value | Result |
-| --- | --- | --- | --- |
-| **CORS** | `allowedOrigins` | `https://app.example.com` | Browsers allow cross-origin calls only from that origin. The default, `*`, allows every origin. |
-| **Basic Rate Limit** | `limits` | `requests`: `3`, `duration`: `1m` | The fourth request in a minute gets a `429 Too Many Requests` response. The duration takes a number and a unit, such as `30s`, `1m`, or `1h`. |
-| **Set Headers** | `response` > `headers` | `name`: `X-API-Version`, `value`: `1.0` | Every response carries the `X-API-Version: 1.0` header. |
-| **API Key Auth** | `key` | `API-Key` (the default) | Requests must send a valid API key in the `API-Key` header. Requests without one get a `401 Unauthorized` response. See [API Key Authentication](../security/api-key-authentication.md). |
+| Policy | Parameter | Example value |
+| --- | --- | --- |
+| **CORS** | `allowedOrigins` | `https://app.example.com` |
+| **Basic Rate Limit** | `limits` | `requests`: `3`, `duration`: `1m` |
+| **Set Headers** | `response` > `headers` | `name`: `X-API-Version`, `value`: `1.0` |
+| **API Key Auth** | `key` | `API-Key` (the default). See [API Key Authentication](../security/api-key-authentication.md). |
 
 To see every parameter of a policy, click **Policy Hub** in the **Available policies** pane.

@@ -124,6 +124,8 @@ You should see `{"status":"healthy",...}` and a `to=connected` log line. Reload 
 | Apply changes to `api-platform.env` | `docker compose up -d --force-recreate` |
 | Remove completely, **including the gateway database volume** | `docker compose down -v` |
 
+After you stop the gateway, reload the **API Gateways** page. The gateway shows **Inactive**.
+
 ## Option B: Kubernetes (Helm)
 
 ### Prerequisites

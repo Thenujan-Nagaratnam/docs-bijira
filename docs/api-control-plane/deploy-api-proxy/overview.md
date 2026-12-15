@@ -59,16 +59,16 @@ You can't delete a build that a gateway is running. The delete icon for that bui
 
 ## Stop a Deployment
 
-Stopping a deployment undeploys the API from one gateway. The gateway itself keeps running.
+Stopping a deployment undeploys the API from one gateway.
 
 1. On the **Deploy** page, click the gateway to expand it.
 2. Click **Stop deployment**.
 
-The status changes to **Stopping**, and then to **Suspended**. The gateway no longer accepts requests for the API.
+The status changes to **Stopping**, and then to **Suspended**.
 
 ## Deploy Again
 
-There's no separate redeploy action. To put an API back on a gateway after you stop it or after a deployment fails, or to deploy a change such as an updated definition or policy, deploy it again:
+To deploy an API again, such as after you stop it or change its definition or policies, do one of the following:
 
 - To deploy a new build with your latest changes, click the arrow next to **Deploy** in **Build Area**, and select **Build and Deploy**.
 - To deploy an existing build, click **Deploy**, and select the build under **Build** in the dialog box.

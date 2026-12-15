@@ -36,6 +36,8 @@ You can edit the specification in YAML or JSON, for example, to improve the summ
 
 The **Resources** pane lists the resources of the API. To find a resource, search by its path or description, or filter the list by method.
 
+For a GraphQL API, the tab shows the GraphQL schema, without the YAML and JSON options or the **Resources** pane.
+
 ## Subscription Plans
 
 In the **Subscription Plans** tab, select the plans of your organization that consumers can subscribe to the API with in this portal. To select all the plans, click **Select all**.

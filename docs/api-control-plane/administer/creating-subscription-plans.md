@@ -42,9 +42,9 @@ The plan appears on the **Subscription Plans** page.
 
 On the **Subscription Plans** page, find the plan, and do one of the following.
 
-- To turn the plan on or off, click the toggle in the **Status** column.
-- To edit the plan, click the edit icon.
-- To delete the plan, click the delete icon.
+- To activate or deactivate the plan, click the toggle in the **Status** column.
+- To edit the plan, click the edit icon. If the plan is in use, you can't change its name or limits. Create a new plan instead.
+- To delete the plan, click the delete icon, and in the **Delete plan** dialog box, click **Delete**. You can't delete a plan that's in use. Deactivate it instead.
 
 ## Next Steps
 

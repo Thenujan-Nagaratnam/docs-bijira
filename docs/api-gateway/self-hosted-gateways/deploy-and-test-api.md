@@ -123,7 +123,7 @@ An API with no security policy attached can be called without credentials, as in
 
 ## Update or Remove a Deployment
 
-- **Redeploy after changes.** Changes to an API (resources, policies, endpoint) reach the gateway only when you deploy again. On the **Deploy** page, click **Deploy**; the arrow next to it selects which build to deploy. Each deployment creates a new build in the **Build Area**.
+- **Redeploy after changes.** Changes to an API (resources, policies, endpoint) reach the gateway only when you deploy again. On the **Deploy** page, click the arrow next to **Deploy**, and select **Build and Deploy** to create a build with your changes.
 - **Undeploy.** On the **Deploy** page, expand the gateway row and click **Stop deployment**. The gateway removes the API's routes.
 - **Gateway offline during a change?** The gateway re-syncs every deployment assigned to it when it reconnects, and periodically after that, so it catches up automatically.
 

@@ -68,22 +68,12 @@ The key appears in the **API Keys** section, with its name, the last characters 
 
     If the key is valid, the gateway forwards the request to the backend and returns the backend's response, such as `200 OK`.
 
-If the key is missing, invalid, or expired, the gateway rejects the request with a `401` response and doesn't call the backend:
-
-```text
-HTTP/2 401
-content-type: application/json
-
-{"error":"Unauthorized","message":"Valid API key required"}
-```
+If the key is missing, invalid, or expired, the gateway returns a `401 Unauthorized` response.
 
 ## Test with the API Console
 
-You can also call the API from the API Console without generating a key yourself.
-
-1. In the left navigation menu, click **Test**.
-2. Select the gateway.
-3. In the **Test key** section, click **Get Test API Key**. The console creates a short-lived key and shows when it expires. It sends the key with every request to that gateway, in the header that the **API Key Auth** policy reads. If you change the header name in the policy, the console uses the new name.
-4. Expand an operation, and click **Execute**.
+1. In the left navigation menu, click **Test**, and select the gateway.
+2. In the **Test key** section, click **Get Test API Key**. The console sends this short-lived key with every request to the gateway.
+3. Expand an operation, and click **Execute**.
 
 To try a key that you generated, add it as a header under **Headers** in the operation instead.

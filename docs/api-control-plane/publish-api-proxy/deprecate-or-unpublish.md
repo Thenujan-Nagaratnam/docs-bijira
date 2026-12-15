@@ -28,4 +28,6 @@ You can deprecate or unpublish an API only after it is published to the portal.
 
     In the **Published** view, you can also click **Unpublish**.
 
+6. In the confirmation dialog box, confirm the action.
+
 To make an unpublished API available in the portal again, [publish it](./publish-an-api.md) again.
