@@ -115,11 +115,7 @@ docs-bijira/
 
 ### Making Changes
 
-1. Edit markdown files in the `en/docs/` directory
-2. The development server will automatically reload changes
-3. Preview your changes at the local development URL
-4. Test links and spelling using the validation tools
-5. Submit a pull request with your changes
+Use [Add a guide to the documentation](CONTRIBUTING-QUICKSTART.md) for the checklist of updates required when publishing a new guide, including navigation, the Guides overview, vendor pages, and `llms.txt`. See the [detailed contributor guide](CONTRIBUTING.md) for setup, general content conventions, assets, styles, JavaScript, MkDocs Material overrides, build hooks, validation, and review criteria.
 
 ### Adding a Version Selector to a Section
 
