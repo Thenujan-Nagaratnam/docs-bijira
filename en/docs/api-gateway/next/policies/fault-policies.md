@@ -270,6 +270,27 @@ The formatter leaves the status unchanged unless you set `statusCode`. It format
 
 Fault policies run in order, so to log the error as the client receives it, list the formatter before Log Message.
 
+## Errors on LLM APIs
+
+On an LLM provider (`LlmProvider`) or LLM proxy (`LlmProxy`), the gateway returns the errors it produces in the OpenAI error format by default, because the clients of these APIs are mostly OpenAI SDKs:
+
+```json
+{"error":{"message":"Invalid API key","type":"authentication_error","param":null,"code":"900901"}}
+```
+
+This covers policy rejections, failures to reach the backend, and errors the gateway raises itself. The status code doesn't change, and `type` follows it: `authentication_error` for `401`, `permission_error` for `403`, `rate_limit_error` for `429`, `invalid_request_error` for `400`, `404`, `405`, `409`, `413`, `415`, and `422`, and `server_error` for any other status. `code` is the fault code, or `null`. A guardrail rejection also carries an `error.guardrail` block that names the guardrail and the direction it blocked.
+
+An error the backend returns is passed through unchanged, and so is a body that one of the API's fault policies writes. To return LLM errors in a different shape, format them with a fault policy such as the [Error Response Formatter](#format-the-error-response).
+
+To send errors as the policies and the gateway produce them instead, for clients that parse a policy's own error body, turn the OpenAI error format off in the gateway configuration (`config.toml`). The setting applies to every LLM provider and LLM proxy on the gateway, and fault policies still run:
+
+```toml
+[policy_engine.llm_errors]
+enable_openai_format = false
+```
+
+When you deploy with Helm, add the same block to `gateway.config_toml` in your values file.
+
 ## Handle upstream and backend errors
 
 By default, only failures that the gateway produces run the fault policies. Errors from the backend, and failures to reach it, are handled as ordinary responses and run the API's response policies, as in earlier gateway versions.
